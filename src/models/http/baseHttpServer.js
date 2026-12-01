@@ -118,7 +118,7 @@ module.exports = function (createBaseServer) {
             }
         });
 
-        server.on('request', async (request, response) => {
+        async function handleRequest (request, response) {
             const clientName = helpers.socketName(request.socket);
 
             logger.info(`${clientName} => ${request.method} ${request.url}`);
@@ -153,7 +153,11 @@ module.exports = function (createBaseServer) {
                 response.writeHead(500, { 'content-type': 'application/json' });
                 response.end(JSON.stringify({ errors: [exceptions.details(error)] }), 'utf8');
             }
-        });
+        }
+
+        server.on('request', handleRequest);
+        // Node answers any Expect header other than 100-continue with a 417 unless this event is handled
+        server.on('checkExpectation', handleRequest);
 
         return new Promise((resolve, reject) => {
             server.on('error', error => {
