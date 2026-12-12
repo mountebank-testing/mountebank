@@ -639,6 +639,23 @@ function merge (defaults, overrides) {
 
                 assert.strictEqual(response.body, 'Matched');
             });
+
+            it('should return stubbed response for request with Expect header other than 100-continue (issue #716)', async function () {
+                const request = {
+                    port,
+                    protocol,
+                    stubs: [{
+                        predicates: [{ equals: { method: 'POST', headers: { Expect: '202-accepted' }, body: 'TEST' } }],
+                        responses: [{ is: { statusCode: 202, body: 'Matched' } }]
+                    }]
+                };
+                await api.createImposter(request);
+
+                const response = await client.post('/', 'TEST', port, { Expect: '202-accepted' });
+
+                assert.strictEqual(response.statusCode, 202);
+                assert.strictEqual(response.body, 'Matched');
+            });
         });
     });
 });
