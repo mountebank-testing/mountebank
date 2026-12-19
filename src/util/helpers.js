@@ -45,7 +45,8 @@ function clone (obj) {
 }
 
 /**
- * Returns a new object combining the two parameters
+ * Returns a new object combining the two parameters.
+ * An array in the overrides replaces the entire default value.
  * @param {Object} defaults - The base object
  * @param {Object} overrides - The object to merge from.  Where the same property exists in both defaults
  * and overrides, the values for overrides will be used
@@ -54,7 +55,10 @@ function clone (obj) {
 function merge (defaults, overrides) {
     const result = clone(defaults);
     Object.keys(overrides).forEach(key => {
-        if (typeof overrides[key] === 'object' && overrides[key] !== null) {
+        if (Array.isArray(overrides[key])) {
+            result[key] = clone(overrides[key]);
+        }
+        else if (isObject(overrides[key])) {
             result[key] = merge(result[key] || {}, overrides[key]);
         }
         else {

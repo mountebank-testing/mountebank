@@ -182,7 +182,8 @@ describe('protocols', function () {
                         stubs: [],
                         recordRequests: false,
                         key1: 'FIRST',
-                        key2: 'SECOND'
+                        key2: 'SECOND',
+                        key3: ['a', 'b']
                     },
                     server = await protocols.test.createServer(creationRequest, logger);
 
@@ -192,7 +193,8 @@ describe('protocols', function () {
                         callbackURLTemplate: 'CALLBACK-URL',
                         loglevel: 'info',
                         key1: 'FIRST',
-                        key2: 'SECOND'
+                        key2: 'SECOND',
+                        key3: ['a', 'b']
                     })
                 ]);
             });
