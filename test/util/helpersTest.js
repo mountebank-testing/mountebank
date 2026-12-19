@@ -66,6 +66,17 @@ describe('helpers', function () {
             });
         });
 
+        it('should replace arrays with a deep copy of the override', function () {
+            const defaults = { options: { items: [{ names: ['old'] }, {}], enabled: true } },
+                overrides = { options: { items: [{ names: [] }] } };
+
+            const merged = helpers.merge(defaults, overrides);
+
+            assert.deepStrictEqual(merged.options, { items: [{ names: [] }], enabled: true });
+            merged.options.items[0].names.push('new');
+            assert.deepStrictEqual(overrides.options.items[0].names, []);
+        });
+
         it('should not change state of either parameter', function () {
             const first = { one: 1 },
                 second = { two: 2 };
