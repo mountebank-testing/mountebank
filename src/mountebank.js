@@ -152,6 +152,7 @@ async function createApp (options) {
         '/docs/protocols/https',
         '/docs/protocols/tcp',
         '/docs/protocols/smtp',
+        '/docs/protocols/pop3',
         '/docs/protocols/custom'
     ].forEach(endpoint => {
         app.get(endpoint, (request, response) => {

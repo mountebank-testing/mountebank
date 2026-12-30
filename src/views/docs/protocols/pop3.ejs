@@ -1,0 +1,28 @@
+<%
+title = 'pop3'
+description = 'Testing inbound email with preloaded POP3 mailboxes'
+%>
+<%- include('../../_header') -%>
+<h1>POP3</h1>
+<p>Set MB_POP3_ROOT to a read-only directory of trusted test fixtures before starting mb.
+For example, mount a directory containing INBOX/001.eml at /fixtures, set
+MB_POP3_ROOT=/fixtures and POST this JSON to /imposters.</p>
+<pre>{
+  "protocol": "pop3",
+  "port": 3110,
+  "recordRequests": true,
+  "mailboxes": [
+    { "username": "reader@example.test", "password": "fixture", "preload": "INBOX" }
+  ]
+}</pre>
+<p>Connect a POP3 client on port 3110 with TLS disabled. Use disposable credentials on an isolated test network.
+The admin API can expose fixtures under the configured root. Retain the original configuration
+to recreate the imposter since mailbox passwords are omitted from the response.</p>
+<p>Each mailbox loads regular .eml files in filename order into memory at creation.
+Omit preload for an empty inbox. Only one session may hold a mailbox.
+DELE marks messages until QUIT. RSET or disconnection cancels pending deletions.
+Recreate the imposter to restore all messages. Disk files are never changed.</p>
+<p>Supports CAPA, USER, PASS, STAT, LIST, UIDL, RETR, TOP, NOOP, RSET, DELE and QUIT.
+Recorded requests include command and optional message number. Response stubbing,
+SMTP delivery to these mailboxes and TLS are unsupported.</p>
+<%- include('../../_footer') -%>
