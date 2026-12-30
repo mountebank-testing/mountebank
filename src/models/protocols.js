@@ -10,6 +10,7 @@ const responseResolver = require('./responseResolver'),
     tcpServer = require('./tcp/tcpServer.js'),
     httpServer = require('./http/httpServer.js'),
     httpsServer = require('./https/httpsServer.js'),
+    pop3Server = require('./pop3/pop3Server.js'),
     smtpServer = require('./smtp/smtpServer.js');
 
 /**
@@ -186,7 +187,7 @@ function load (builtInProtocols, customProtocols, options, isAllowedConnection, 
 }
 
 function isBuiltInProtocol (protocol) {
-    return ['tcp', 'smtp', 'http', 'https'].indexOf(protocol) >= 0;
+    return ['tcp', 'pop3', 'smtp', 'http', 'https'].indexOf(protocol) >= 0;
 }
 
 function loadCustomProtocols (protofile, logger) {
@@ -224,6 +225,7 @@ function loadProtocols (options, baseURL, logger, isAllowedConnection, imposters
             tcp: tcpServer,
             http: httpServer,
             https: httpsServer,
+            pop3: pop3Server,
             smtp: smtpServer
         },
         customProtocols = loadCustomProtocols(options.protofile, logger),
